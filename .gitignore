@@ -1,0 +1,7 @@
+alt_chain_search
+alt_chain_sieve
+full_sieve_scan
+__pycache__/
+*.aux
+*.log
+*.out

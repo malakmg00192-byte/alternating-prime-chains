@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the preprint below."
+title: "Twelve Consecutive Primes with Alternating Gaps 14 and 16"
+type: dataset
+authors:
+  - family-names: Sultan
+    given-names: "Murtadha A."
+    orcid: "https://orcid.org/0009-0007-0350-4684"
+version: "1.5"
+date-released: 2026-12-31
+doi: 10.5281/zenodo.25814936
+license: CC-BY-4.0
+repository-code: "https://github.com/malakmg00192-byte/alternating-prime-chains"
+keywords:
+  - consecutive primes
+  - prime gaps
+  - alternating gaps
+  - prime constellations
+  - prime k-tuple conjecture
+  - computational number theory
+preferred-citation:
+  type: article
+  title: "Twelve Consecutive Primes with Alternating Gaps 14 and 16"
+  authors:
+    - family-names: Sultan
+      given-names: "Murtadha A."
+      orcid: "https://orcid.org/0009-0007-0350-4684"
+  year: 2026
+  version: "1.5"
+  doi: 10.5281/zenodo.25814936
+  publisher:
+    name: Zenodo

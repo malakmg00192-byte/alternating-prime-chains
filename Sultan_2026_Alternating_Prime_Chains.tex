@@ -1,0 +1,375 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=2.6cm]{geometry}
+\usepackage{amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}[lemma]{Corollary}
+\newtheorem{proposition}[lemma]{Proposition}
+
+\newcommand{\Sing}{\mathfrak{S}}
+
+\title[Twelve consecutive primes with alternating gaps 14 and 16]{Twelve consecutive primes\\ with alternating gaps 14 and 16}
+\author{Murtadha A. Sultan}
+\address{Independent researcher, Baghdad, Iraq}
+\email{malakmg00192@gmail.com}
+\urladdr{ORCID: \href{https://orcid.org/0009-0007-0350-4684}{0009-0007-0350-4684}}
+\date{Version 1.5, 31 December 2026. Preprint, DOI (all versions): \href{https://doi.org/10.5281/zenodo.25607987}{10.5281/zenodo.25607987}}
+\subjclass[2020]{11N05, 11A41, 11N36, 11Y11}
+\keywords{consecutive primes, prime gaps, alternating gaps, prime constellations, prime $k$-tuple conjecture, computational number theory}
+
+\emergencystretch=2em
+\begin{document}
+
+\begin{abstract}
+We report a chain of twelve consecutive primes, beginning at $23{,}580{,}457{,}015{,}733$, whose successive differences alternate $14, 16, 14, 16, \dots, 14$. A simple congruence argument shows that twelve is the greatest possible length of an alternating chain whenever the sum of its two gaps is not divisible by $7$; in particular, the chain has maximal length for the gap pair $(14,16)$. Padrino searched all primes below $2.5\times10^{11}$ and found four chains of ten primes but none longer. Extending the search to $10^{14}$, we determine the first chains of eleven and of twelve primes. The only other ordered pair with gap sum $30$ that admits twelve primes is $(28,2)$; searching it to $10^{15}$, we find exactly one such chain, beginning at $454{,}018{,}012{,}006{,}561$. For gap sum $60$, the first chain of twelve primes with the ordered pair $(28,32)$ begins at $56{,}956{,}518{,}432{,}275{,}263$, and since the only other pairs with this gap sum that admit twelve primes, $(42,18)$ and $(56,4)$, have no such chain below $5.7\times10^{16}$, it is the smallest chain of twelve primes with gap sum $60$. We further prove that a chain of length at least $2q-1$ whose terms all exceed the odd prime $q$ forces $q$ to divide the gap sum, so that chains of thirteen or more primes require a gap sum divisible by $210$. A heuristic based on the Hardy--Littlewood conjecture, which agrees with our counts to within a factor of about two, places the first such chain near $3\times10^{24}$, far beyond the reach of current exhaustive computation. Every chain reported here has been confirmed by an independent program, and the congruence bound has been formally verified in Lean~4.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $p_1<p_2<\dots<p_L$ be consecutive primes. We say that they form an \emph{$(a,b)$-chain of length $L$} if $a\neq b$ and the gaps $p_{i+1}-p_i$ alternate $a,b,a,b,\dots$, beginning with $a$. The order of the two gaps matters: an $(a,b)$-chain and a $(b,a)$-chain are different objects. Throughout, $s=a+b$ denotes the gap sum. Since every prime gap beyond the first is even, $a$ and $b$ are even, and so is $s$.
+
+When $a=b$ one obtains runs of consecutive primes in arithmetic progression, which have been studied for many decades; the longest known has ten terms~\cite{CPAP}. Alternating chains are the next simplest periodic pattern of gaps; equivalently, their terms satisfy the linear recurrence $p_{n+1}=p_n+p_{n-1}-p_{n-2}$.
+
+Such chains were recently investigated by Padrino~\cite{Padrino}. The first version of his preprint covers all primes below $5\times10^{10}$, and the second extends the search to $2.5\times10^{11}$. He observed that long chains concentrate on gap pairs with $a+b=30$. He found four chains of ten primes, the first beginning at $5{,}373{,}097{,}559$ with gaps $14$ and $16$, and no chain of eleven or more primes below $2.5\times10^{11}$.
+
+In this note we extend the search to $10^{14}$ for the gap pairs with $s=30$ that can give longer chains, to $10^{15}$ for the pair $(28,2)$, and to between $5.7\times10^{16}$ and $7\times10^{16}$ for the three pairs with $s=60$ that admit twelve primes. Our main results are the following.
+\begin{enumerate}[label=(\roman*)]
+\item The first chain of eleven primes begins at $757{,}127{,}791{,}037$, and the first chain of twelve primes begins at $23{,}580{,}457{,}015{,}733$; both have gaps $14$ and $16$ (Section~\ref{sec:results}).
+\item For the ordered pair of gaps $(28,2)$, there is exactly one chain of twelve primes below $10^{15}$; it begins at $454{,}018{,}012{,}006{,}561$ (Section~\ref{sec:results}).
+\item The first chains of twelve and of eleven primes with the ordered pair $(28,32)$ begin at $56{,}956{,}518{,}432{,}275{,}263$ and at $422{,}955{,}395{,}618{,}809$, respectively. There is no $(42,18)$- or $(56,4)$-chain of twelve primes below $5.7\times10^{16}$, so the first of these is the smallest chain of twelve primes with gap sum $60$ (Section~\ref{sec:results}).
+\item No alternating chain contains more than twelve primes unless $7$ divides its gap sum (Lemma~\ref{lem:bound}).
+\item A heuristic based on the prime $k$-tuple conjecture predicts that the first chain of thirteen primes lies near $3\times10^{24}$ (Section~\ref{sec:heur}).
+\end{enumerate}
+
+\section{A congruence bound}
+
+\begin{lemma}\label{lem:bound}
+Let $q$ be an odd prime that does not divide $s=a+b$. Then every $(a,b)$-chain whose terms all exceed $q$ has length $L\le 2q-2$.
+\end{lemma}
+
+\begin{proof}
+The terms in odd positions are $p_1,p_3,p_5,\dots$, that is, $p_1+ks$ for $k=0,1,2,\dots$. If $L\ge 2q-1$, there are at least $q$ such terms. Since $q\nmid s$, the numbers $p_1+ks$ with $0\le k\le q-1$ lie in distinct residue classes modulo $q$, so one of them is divisible by $q$. That term exceeds $q$ and is therefore composite, which is a contradiction.
+\end{proof}
+
+Applying Lemma~\ref{lem:bound} with $q=3,5,7$ and $11$ in turn, and recalling that $s$ is even, we obtain the following necessary conditions.
+
+\begin{corollary}\label{cor:div}
+An alternating chain of length $L$ requires $6\mid s$ if $L\ge5$, $30\mid s$ if $L\ge9$, $210\mid s$ if $L\ge13$, and $2310\mid s$ if $L\ge21$.
+\end{corollary}
+
+Lemma~\ref{lem:bound} assumes that all terms exceed $q$, so chains containing a prime $p\le11$ must be checked directly. The first three terms determine the gaps, and one finds that a chain containing $2$ or $3$ has at most three terms, and a chain containing $5$, $7$ or $11$ has at most seven, the longest being $5,7,11,13,17,19,23$, for which $s=6$. The corollary therefore holds without any restriction on the size of the terms.
+
+In particular, every chain of nine or more primes has $s\in\{30,60,90,\dots\}$, which explains the concentration on $a+b=30$ observed in~\cite{Padrino}. For $s=30$, Lemma~\ref{lem:bound} with $q=7$ gives $L\le12$. For example, a $(14,16)$-chain of thirteen primes would occupy the offsets $0,14,30,44,\dots,180$, whose residues modulo $7$ are $0,0,2,2,4,4,6,6,1,1,3,3,5$. These exhaust all seven classes, so one of the terms would be divisible by $7$.
+
+Lemma~\ref{lem:bound} gives only an upper bound. The exact maximum for a given ordered pair follows from testing the corresponding offsets for admissibility, that is, from checking that for every prime $q\le L+1$ at least one residue class modulo $q$ is avoided. Table~\ref{tab:adm} gives the result for the seven pairs with $s=30$.
+
+\begin{table}[ht]
+\caption{Maximum admissible length of an alternating chain with gap sum $30$.}\label{tab:adm}
+\begin{tabular}{lcc}
+\toprule
+Gaps & Smaller gap first & Larger gap first\\
+\midrule
+$14, 16$ & $\mathbf{12}$ & $11$\\
+$2, 28$ & $11$ & $\mathbf{12}$\\
+$12, 18$ & $10$ & $9$\\
+$4, 26$ & $9$ & $10$\\
+$10, 20$ & $8$ & $7$\\
+$6, 24$ & $7$ & $8$\\
+$8, 22$ & $6$ & $6$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Only two ordered pairs with $s=30$ admit chains of twelve primes, namely $(14,16)$ and $(28,2)$. Some pairs with $s=60$ or $s=90$ also admit twelve, but by Lemma~\ref{lem:bound} none admits thirteen.
+
+\section{Computational method}
+
+The computation was carried out in two stages, both implemented in C and run on a machine with two CPU cores.
+
+In the first stage, an odd-only sieve of Eratosthenes enumerated all primes below $2\times10^{9}$, and a single pass over the resulting sequence of gaps recorded the longest alternating chain for every pair of gaps not exceeding $40$.
+
+In the second stage, beyond $2\times10^{9}$, we searched for one ordered pair and one length $L$ at a time. A chain that starts at $n$ has terms $n+h_0,\dots,n+h_{L-1}$, where $h_0=0$ and the remaining offsets are fixed by the gaps. Candidates $n$ were first restricted to those residue classes modulo
+\[
+W=2\cdot3\cdot5\cdot7\cdot11\cdot13\cdot17\cdot19\cdot23=223{,}092{,}870
+\]
+in which no $n+h_j$ is divisible by a prime up to $23$. Candidates for which some $n+h_j$ is divisible by one of the next $300$ primes (from $29$ to about $2{,}000$) were then discarded by table look-up. Each remaining value $n+h_j$ was tested with the strong probable-prime test to the first twelve prime bases, which is deterministic below $3.3\times10^{24}$~\cite{SW}. Finally, every odd number strictly between consecutive terms was tested, and the candidate was rejected if any of them was prime; this guarantees that the terms are consecutive primes. Because a chain detected at length $L$ may be longer, each hit was extended in both directions to its full length.
+
+For the searches with gap sum $60$ we used a second program, \texttt{alt\_chain\_sieve.c}, which applies the same tests but replaces the first filter by a sieve. For each residue $r$ modulo $W$ it writes $n=r+kW$ and marks, in a bit array indexed by $k$, the values for which some $n+h_j$ is divisible by a prime from $29$ to $211$; for each such prime these values form at most $L$ residue classes modulo $p$, which are removed $64$ at a time with precomputed bit patterns. The survivors are checked against the primes up to $2{,}000$ by table look-up, then with a Fermat test to base $2$, and finally with exactly the tests of the first program. This is about ten times faster. On thirteen test ranges, several of them containing many chains, the two programs produced identical lists, and the first program confirmed every chain found by the second.
+
+Table~\ref{tab:ranges} summarises the ranges covered. On a single core, the search for $(14,16)$-chains of twelve primes up to $10^{14}$ took about seven minutes; the search for $(28,2)$-chains of twelve primes from $10^{14}$ to $10^{15}$ took between four and five minutes on two cores. With the second program, the search for $(28,32)$-chains of twelve primes up to $7\times10^{16}$ took about $4.4$ hours of CPU time, the search for $(42,18)$-chains of twelve primes up to $5.7\times10^{16}$ about $2.9$ hours, and the search for $(56,4)$-chains of twelve primes up to the same limit about half an hour.
+
+\begin{table}[ht]
+\caption{Ranges covered by the second stage of the search.}\label{tab:ranges}
+\begin{tabular}{lcc}
+\toprule
+Ordered pair or set of pairs & $L$ & Searched up to\\
+\midrule
+$(14,16)$ & $12$ & $10^{14}$\\
+$(28,2)$ & $12$ & $10^{15}$\\
+$(28,32)$ & $12$ & $7\times10^{16}$\\
+$(42,18)$ & $12$ & $5.7\times10^{16}$\\
+$(56,4)$ & $12$ & $5.7\times10^{16}$\\
+$(28,32)$ & $11$ & $2\times10^{15}$\\
+$(14,16)$ and $(16,14)$ & $11$ & $10^{13}$\\
+$(2,28)$ and $(28,2)$ & $11$ & $10^{13}$\\
+$(2,28)$ and $(28,2)$ & $10$ & $10^{12}$\\
+$(14,16)$ & $10$ & $10^{10}$\\
+all pairs with $s=30$, both orders & $9$ & $5\times10^{10}$\\
+all pairs with $s=60$ or $90$ admitting $L=12$ & $12$ & $2.36\times10^{13}$\\
+all pairs with $s=60$ or $90$ admitting $L=11$ & $11$ & $7.57\times10^{11}$\\
+all pairs with $s=120$, $150$ or $180$ admitting $L=11$ & $11$ & $7.57\times10^{11}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Results}\label{sec:results}
+
+The first chain of twelve consecutive primes with alternating gaps consists of the primes
+\begin{center}
+\small
+\begin{tabular}{llll}
+23580457015733 & 23580457015747 & 23580457015763 & 23580457015777\\
+23580457015793 & 23580457015807 & 23580457015823 & 23580457015837\\
+23580457015853 & 23580457015867 & 23580457015883 & 23580457015897
+\end{tabular}
+\end{center}
+Its first term is $23{,}580{,}457{,}015{,}733$, and its gaps are $14,16,14,\dots,16,14$. The preceding prime lies $34$ below the first term and the next prime lies $22$ above the last, so the chain is maximal. By Table~\ref{tab:adm} it also has the greatest length possible for its gap pair.
+
+The first chain of twelve consecutive primes with the ordered pair $(28,2)$ consists of the primes
+\begin{center}
+\small
+\begin{tabular}{llll}
+454018012006561 & 454018012006589 & 454018012006591 & 454018012006619\\
+454018012006621 & 454018012006649 & 454018012006651 & 454018012006679\\
+454018012006681 & 454018012006709 & 454018012006711 & 454018012006739
+\end{tabular}
+\end{center}
+The preceding prime lies $92$ below the first term and the next prime lies $24$ above the last, so this chain is maximal as well, and by Table~\ref{tab:adm} it has the greatest length possible for its gap pair. It contains five pairs of twin primes. No other $(28,2)$-chain of twelve primes begins below $10^{15}$. Together the two chains settle the first occurrence of twelve primes for both ordered pairs with gap sum $30$ that admit this length.
+
+For gap sum $60$, exactly three ordered pairs admit chains of twelve primes, namely $(28,32)$, $(42,18)$ and $(56,4)$. The first $(28,32)$-chain of twelve primes consists of the primes
+\begin{center}
+\small
+\begin{tabular}{lll}
+56956518432275263 & 56956518432275291 & 56956518432275323\\
+56956518432275351 & 56956518432275383 & 56956518432275411\\
+56956518432275443 & 56956518432275471 & 56956518432275503\\
+56956518432275531 & 56956518432275563 & 56956518432275591
+\end{tabular}
+\end{center}
+The preceding prime lies $90$ below the first term and the next prime lies $2$ above the last, so the chain is maximal. Up to $7\times10^{16}$ there is exactly one further $(28,32)$-chain of twelve primes, beginning at $68{,}578{,}521{,}453{,}847{,}591$ and preceded and followed by gaps of $12$ and $42$. The first $(28,32)$-chain of eleven primes begins at $422{,}955{,}395{,}618{,}809$; it is the only one below $2\times10^{15}$, and it is preceded and followed by gaps of $6$ and $108$. There is no $(42,18)$-chain and no $(56,4)$-chain of twelve primes below $5.7\times10^{16}$. Since $(28,32)$, $(42,18)$ and $(56,4)$ are the only ordered pairs with gap sum $60$ that admit twelve primes, and no chain with gap sum $60$ can have thirteen, the chain beginning at $56{,}956{,}518{,}432{,}275{,}263$ is the smallest chain of twelve consecutive primes with alternating gaps whose gap sum is $60$.
+
+Table~\ref{tab:first} lists the first chain of each length from ten to twelve. By Corollary~\ref{cor:div}, every chain of nine or more primes has a gap sum divisible by $30$, and a gap sum of $120$ or more forces one of the gaps to exceed $60$. Within the ranges of Table~\ref{tab:ranges}, the chain of eleven primes in Table~\ref{tab:first} is the first for every gap sum up to $180$, and the chain of twelve primes is the first for every gap sum up to $90$.
+
+\begin{table}[ht]
+\caption{First alternating chains of lengths $10$ to $12$.}\label{tab:first}
+\begin{tabular}{crcl}
+\toprule
+$L$ & First term & Gaps & Source\\
+\midrule
+$12$ & $23{,}580{,}457{,}015{,}733$ & $14,16$ & this note\\
+$11$ & $757{,}127{,}791{,}037$ & $14,16$ & this note\\
+$10$ & $5{,}373{,}097{,}559$ & $14,16$ & Padrino~\cite{Padrino}; confirmed here\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:all} lists every chain of eleven or twelve primes that we found. The list is complete below $10^{14}$ for $(14,16)$-chains of twelve primes, below $10^{15}$ for $(28,2)$-chains of twelve primes, below $7\times10^{16}$ for $(28,32)$-chains of twelve primes, below $2\times10^{15}$ for $(28,32)$-chains of eleven primes, and below $10^{13}$ for chains of eleven primes with gaps $14$ and $16$ or $2$ and $28$, in either order.
+
+\begin{table}[ht]
+\caption{All chains of eleven or twelve primes found.}\label{tab:all}
+\begin{tabular}{rcc}
+\toprule
+First term & $L$ & Ordered pair\\
+\midrule
+$757{,}127{,}791{,}037$ & $11$ & $(14,16)$\\
+$2{,}194{,}186{,}955{,}977$ & $11$ & $(16,14)$\\
+$5{,}000{,}923{,}769{,}459$ & $11$ & $(14,16)$\\
+$5{,}823{,}794{,}514{,}463$ & $11$ & $(16,14)$\\
+$7{,}312{,}273{,}016{,}869$ & $11$ & $(28,2)$\\
+$7{,}379{,}276{,}425{,}523$ & $11$ & $(14,16)$\\
+$8{,}067{,}499{,}111{,}289$ & $11$ & $(14,16)$\\
+$422{,}955{,}395{,}618{,}809$ & $11$ & $(28,32)$\\
+$23{,}580{,}457{,}015{,}733$ & $12$ & $(14,16)$\\
+$37{,}702{,}342{,}342{,}667$ & $12$ & $(14,16)$\\
+$50{,}080{,}374{,}417{,}509$ & $12$ & $(14,16)$\\
+$76{,}130{,}418{,}354{,}209$ & $12$ & $(14,16)$\\
+$454{,}018{,}012{,}006{,}561$ & $12$ & $(28,2)$\\
+$56{,}956{,}518{,}432{,}275{,}263$ & $12$ & $(28,32)$\\
+$68{,}578{,}521{,}453{,}847{,}591$ & $12$ & $(28,32)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the gaps $2$ and $28$, the first chain of nine primes begins at $1{,}860{,}017{,}189$ and the first chain of ten at $87{,}873{,}432{,}313$. There are seven chains of ten primes with these gaps below $10^{12}$; their first terms are $87{,}873{,}432{,}313$, $127{,}397{,}154{,}761$, $388{,}989{,}126{,}311$, $566{,}423{,}488{,}661$, $756{,}731{,}267{,}231$, $798{,}666{,}092{,}473$ and $871{,}962{,}118{,}969$.
+
+\section{Verification}
+
+All chains in Tables~\ref{tab:first} and~\ref{tab:all} were re-examined by a second program, written in Python and sharing no code with the search. It checks four properties.
+
+First, every term was tested with the probable-prime routine of GMP~6.3, which applies the Baillie--PSW test. All terms are below $2^{64}$, where the Baillie--PSW test has no counterexample~\cite{FG}, so this establishes primality. Second, for each odd number strictly between consecutive terms the program produced an explicit prime divisor, which serves as a certificate of compositeness; there are $71$ such numbers in each $(14,16)$-chain of twelve primes, $78$ in the $(28,2)$-chain of twelve, $153$ in each $(28,32)$-chain of twelve, $65$ in each chain of eleven with gap sum $30$, and $140$ in the $(28,32)$-chain of eleven. Third, the program confirmed that the gaps immediately before and after each chain lie outside the pattern, so that every chain is maximal. Fourth, stepping from prime to prime from the first term onwards, it reproduced each chain without using any of the residue-class filters of the search.
+
+The congruence bound was checked in a different way. Lemma~\ref{lem:bound}, the case $L\ge13$ of Corollary~\ref{cor:div} for chains whose terms all exceed $7$, and the bound $L\le12$ for every $(14,16)$-chain, with no restriction on its terms, have been formally verified in the proof assistant Lean~4 (version 4.28.0, core library only). The proofs are in the file \texttt{AltChain.lean}; they contain no unproved assumptions beyond the standard axioms of Lean. The formal verification covers these three statements only, not the computer search.
+
+Two further checks concern the search program itself. Started from $1$, it returned Padrino's chain at $5{,}373{,}097{,}559$ as the first $(14,16)$-chain of ten primes, in agreement with~\cite{Padrino}. The verification program also confirmed his three other chains of ten primes, beginning at $87{,}873{,}432{,}313$, $127{,}397{,}154{,}761$ and $208{,}766{,}858{,}549$. Below $2\times10^{9}$, the sieve of the first stage and the pattern search of the second stage found the same chain of nine primes, at $1{,}860{,}017{,}189$.
+
+Below $5\times10^{10}$ we find $32$ maximal chains of exactly nine primes with gap sum $30$, in addition to Padrino's chain of ten (Table~\ref{tab:nine}). The catalogue in~\cite{Padrino} lists $31$ such chains. Comparing the two lists chain by chain, $31$ chains agree, and the one missing from~\cite{Padrino} is the $(4,26)$-chain beginning at $9{,}968{,}813{,}269$. Its nine terms are prime, every odd number between them is composite, and it is preceded by a gap of $32$ and followed by a gap of $28$, so it is maximal. The complete list of $32$ is included in the data set described in Section~\ref{sec:data}.
+
+\begin{table}[ht]
+\caption{Maximal chains of exactly nine primes below $5\times10^{10}$.}\label{tab:nine}
+\begin{tabular}{lc}
+\toprule
+Gaps & Number of chains\\
+\midrule
+$14$ and $16$ & $11$\\
+$2$ and $28$ & $9$\\
+$4$ and $26$ & $6$\\
+$12$ and $18$ & $6$\\
+\midrule
+Total & $32$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Heuristic estimates and longer chains}\label{sec:heur}
+
+By Corollary~\ref{cor:div}, a chain of thirteen or more primes requires a gap sum divisible by $210$, so one of its two gaps is at least $106$. To judge whether such chains are within computational reach, we use an estimate in the spirit of the Hardy--Littlewood prime $k$-tuple conjecture~\cite{HL}.
+
+Let $H=\{h_0,\dots,h_{L-1}\}$ be the offsets of the terms of a chain, and let $M$ be the set of offsets of the odd numbers lying between them. We estimate the number of chains whose first term is below $X$ by
+\[
+N(X)\approx\int_{2}^{X}\frac{\Sing(H)}{(\ln t)^{L}}\prod_{m\in M}\left(1-\frac{\Sing(H\cup\{m\})}{\Sing(H)\,\ln t}\right)dt,
+\]
+where $\Sing$ denotes the singular series, which we compute over all primes below $40{,}000$. The product is a first-order correction for the condition that every number in $M$ is composite.
+
+Table~\ref{tab:pred} compares the estimate with our counts. Here we count starting points, so a chain of ten primes contributes twice to the count for length nine. The predicted and observed numbers agree to within a factor of about two. For $(14,16)$-chains of twelve primes, the estimate places the first occurrence near $4.2\times10^{13}$; the first such chain was in fact found at $2.36\times10^{13}$. For $(28,2)$-chains of twelve primes, versions 1.0 to 1.2 of this note predicted a first occurrence near $1.2\times10^{15}$ before the search was extended; the chain was then found at $4.54\times10^{14}$, where the expected number of chains is about $0.5$. Versions 1.3 and earlier placed the first $(28,32)$-chain of twelve primes near $2\times10^{16}$; it was found at $5.7\times10^{16}$, and the two chains below $7\times10^{16}$ compare with about $3.0$ expected. No $(42,18)$-chain was found below $5.7\times10^{16}$, where about $1.4$ are expected; the probability of finding none when $1.4$ are expected is about one in four.
+
+\begin{table}[ht]
+\caption{Predicted and observed numbers of chains.}\label{tab:pred}
+\begin{tabular}{lcccc}
+\toprule
+Ordered pairs & $L$ & Up to & Predicted & Observed\\
+\midrule
+$(14,16)$ and $(16,14)$ & $9$ & $5\times10^{10}$ & $19.3$ & $13$\\
+$(10,50)$ and $(50,10)$ & $8$ & $10^{12}$ & $47.5$ & $27$\\
+$(14,16)$ and $(16,14)$ & $11$ & $10^{13}$ & $5.8$ & $6$\\
+$(2,28)$ and $(28,2)$ & $11$ & $10^{13}$ & $1.7$ & $1$\\
+$(14,16)$ & $12$ & $10^{14}$ & $1.9$ & $4$\\
+$(28,2)$ & $12$ & $10^{15}$ & $0.89$ & $1$\\
+$(28,32)$ & $11$ & $2\times10^{15}$ & $1.76$ & $1$\\
+$(28,32)$ & $12$ & $7\times10^{16}$ & $3.01$ & $2$\\
+$(42,18)$ & $12$ & $5.7\times10^{16}$ & $1.41$ & $0$\\
+$(56,4)$ & $12$ & $5.7\times10^{16}$ & $0.14$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:future} gives the estimated first occurrence of chains that have not yet been found. Apart from $(28,32)$, the two pairs listed for length twelve are the most favourable among all ordered pairs with gap sum from $60$ to $210$; for $(42,18)$ the estimated point has already been passed without a chain. The three pairs listed for length thirteen are the most favourable of the $52$ pairs with gap sum $210$, each taken in both orders; the estimate is the same for either order.
+
+\begin{table}[ht]
+\caption{Estimated first occurrence of chains not yet found.}\label{tab:future}
+\begin{tabular}{lc}
+\toprule
+Chain & Estimated first occurrence\\
+\midrule
+twelve primes, ordered pair $(42,18)$ & about $3.8\times10^{16}$ (none below $5.7\times10^{16}$)\\
+twelve primes, ordered pair $(56,4)$ & about $5.2\times10^{17}$ (none below $5.7\times10^{16}$)\\
+thirteen primes, gaps $78$ and $132$ & about $3.3\times10^{24}$\\
+thirteen primes, gaps $24$ and $186$ & about $5.7\times10^{24}$\\
+thirteen primes, gaps $56$ and $154$ & about $7.1\times10^{24}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first chain of thirteen primes is therefore expected near $3\times10^{24}$, some six orders of magnitude beyond $4\times10^{18}$, the limit to which all primes have been enumerated~\cite{OHP}. A quantitative form of the prime $k$-tuple conjecture predicts that chains of every admissible length up to twenty occur infinitely often, but twelve is the greatest length within reach of exhaustive search. The natural next computational targets are the first $(42,18)$-chain of twelve primes, expected not far beyond $5.7\times10^{16}$, and the first chain of twelve primes with gap sum $90$.
+
+\section{What can be proved}\label{sec:sieve}
+
+The estimates of Section~\ref{sec:heur} are conjectural. Sieve theory gives an unconditional upper bound of the same order of magnitude. The following statement is a direct application of a known theorem.
+
+\begin{proposition}\label{prop:sieve}
+Fix an ordered pair $(a,b)$ and a length $L\ge2$ for which the set of offsets $H=\{h_0,\dots,h_{L-1}\}$ is admissible, and let $C(x)$ be the number of $(a,b)$-chains of length $L$ whose first term is at most $x$. Then, as $x\to\infty$,
+\[
+C(x)\le\bigl(2^{L}L!+o(1)\bigr)\,\Sing(H)\,\frac{x}{(\ln x)^{L}}.
+\]
+In particular, the sum of $1/p$ over the first terms $p$ of all such chains is finite.
+\end{proposition}
+
+\begin{proof}
+If a chain begins at $n$, then $n+h_0,\dots,n+h_{L-1}$ are all prime. Ignoring the condition that these primes be consecutive can only increase the count, and the number of such $n\le x$ is bounded by the right-hand side by Selberg's sieve \cite[Theorem~5.7]{HR}. Since $L\ge2$, partial summation gives the convergence of the sum, as in Brun's theorem on twin primes.
+\end{proof}
+
+The bound is of qualitative interest only. For $(14,16)$-chains of twelve primes, $\Sing(H)\approx3.46\times10^{5}$ and $2^{12}\cdot12!\approx1.96\times10^{12}$, so at $x=10^{14}$ the main term is about $5\times10^{13}$, whereas four chains are observed.
+
+No comparable lower bound is known. It has not been proved that there are infinitely many chains of twelve primes, or even infinitely many pairs of consecutive primes with one prescribed gap. By the parity problem, sieve methods of this classical type cannot by themselves establish such statements. The work of Maynard~\cite{Maynard} and Tao shows that, for every $m$, each admissible set of $k$ offsets with $k$ sufficiently large in terms of $m$ has infinitely many translates containing at least $m$ primes, and Banks, Freiberg and Turnage-Butterbaugh~\cite{BFT} deduced that one may take $m$ of these primes to be consecutive. For $m=2$ one may take $k=50$~\cite{Polymath}. These results do not prescribe which of the offsets give primes, so they do not apply to a fixed pattern of gaps such as the one studied here.
+
+\section{Data and code availability}\label{sec:data}
+
+The programs and the list of verified chains are deposited together with this note in the archive \texttt{alt-chains-code-data.zip}, which contains the following files:
+\begin{itemize}
+\item \texttt{alt\_chain\_search.c}, the pattern search of Section~3;
+\item \texttt{alt\_chain\_sieve.c}, the faster search of Section~3, used for gap sum $60$;
+\item \texttt{search\_log\_L12\_gap\_sum\_60.txt}, the log of the searches for chains of twelve primes with the three pairs of gap sum $60$;
+\item \texttt{full\_sieve\_scan.c}, the sieve used in the first stage;
+\item \texttt{verify\_chains.py}, the independent verification of Section~5;
+\item \texttt{hl\_estimate.py}, the heuristic estimate of Section~\ref{sec:heur};
+\item \texttt{AltChain.lean}, the formal proofs described in Section~5;
+\item \texttt{chains.csv}, the $55$ verified chains of nine or more primes reported in this note.
+\end{itemize}
+The first chains of twelve primes for the pairs $(14,16)$, $(28,2)$ and $(28,32)$ can be reproduced in a few seconds as follows:
+\begin{verbatim}
+gcc -O3 -march=native alt_chain_search.c -o alt_chain_search
+./alt_chain_search 12 0 14 16 23580000000000 23590000000000
+python3 verify_chains.py 14 16 23580457015733
+./alt_chain_search 12 0 28 2 454000000000000 455000000000000
+python3 verify_chains.py 28 2 454018012006561
+gcc -O3 -march=native alt_chain_sieve.c -o alt_chain_sieve
+./alt_chain_sieve 12 0 28 32 56956518000000000 56956519000000000
+python3 verify_chains.py 28 32 56956518432275263
+\end{verbatim}
+With Lean 4.28.0 installed, the command \texttt{lean AltChain.lean} checks the formal proofs.
+
+\subsection*{Version history}
+Version 1.0 (24 December 2026, DOI \href{https://doi.org/10.5281/zenodo.25607988}{10.5281/zenodo.25607988}): first release. Version 1.1 (25 December 2026, DOI \href{https://doi.org/10.5281/zenodo.25617071}{10.5281/zenodo.25617071}): the description of~\cite{Padrino} now covers its second version, which extends the search to $2.5\times10^{11}$; the chain of nine primes missing from its catalogue is identified; the results are unchanged. Version 1.2 (29 December 2026, DOI \href{https://doi.org/10.5281/zenodo.25744481}{10.5281/zenodo.25744481}): formal proofs of the congruence bound in Lean~4 are added; chains containing very small primes are treated explicitly after Corollary~\ref{cor:div}; Section~\ref{sec:sieve} and five references are added; the computational results are unchanged. Version 1.3 (30 December 2026, DOI \href{https://doi.org/10.5281/zenodo.25768662}{10.5281/zenodo.25768662}): the search for $(28,2)$-chains of twelve primes is extended from $10^{14}$ to $10^{15}$, which yields the first such chain; Tables~\ref{tab:ranges}, \ref{tab:all}, \ref{tab:pred} and~\ref{tab:future} are updated. Version 1.4 (31 December 2026, DOI \href{https://doi.org/10.5281/zenodo.25813490}{10.5281/zenodo.25813490}): searches for chains with gap sum $60$ are added, with the first $(28,32)$-chains of eleven and of twelve primes, a second search program and its log; Tables~\ref{tab:ranges}, \ref{tab:all}, \ref{tab:pred} and~\ref{tab:future} are updated. Version 1.5 (31 December 2026): the pair $(56,4)$ is searched up to $5.7\times10^{16}$ without finding a chain of twelve primes, which proves that the chain beginning at $56{,}956{,}518{,}432{,}275{,}263$ is the smallest chain of twelve primes with gap sum $60$.
+
+\subsection*{Use of AI tools}
+The search and verification programs and the Lean proofs were written, the searches were run, and the text was drafted, with the assistance of an AI system (Claude, Anthropic). The author directed the work and takes responsibility for its content. Every numerical claim can be checked independently with the published code and data.
+
+\begin{thebibliography}{99}
+
+\bibitem{Padrino}
+E.~Padrino, \emph{Modular obstruction and asymptotic density in consecutive prime chains with alternating differences}, Zenodo preprint, version 1 (22 November 2026) and version 2 (24 November 2026). \url{https://doi.org/10.5281/zenodo.24449542}
+
+\bibitem{OHP}
+T.~Oliveira e Silva, S.~Herzog and S.~Pardi, \emph{Empirical verification of the even Goldbach conjecture and computation of prime gaps up to $4\cdot10^{18}$}, Math. Comp. \textbf{83} (2014), 2033--2060.
+
+\bibitem{HL}
+G.~H. Hardy and J.~E. Littlewood, \emph{Some problems of `Partitio Numerorum'; III: On the expression of a number as a sum of primes}, Acta Math. \textbf{44} (1923), 1--70.
+
+\bibitem{SW}
+J.~Sorenson and J.~Webster, \emph{Strong pseudoprimes to twelve prime bases}, Math. Comp. \textbf{86} (2017), 985--1003.
+
+\bibitem{FG}
+J.~Feitsma and W.~F. Galway, \emph{Tables of base-2 Fermat pseudoprimes below $2^{64}$}, 2009--2013. These tables imply that the Baillie--PSW test has no counterexample below $2^{64}$.
+
+\bibitem{CPAP}
+H.~Dubner, T.~Forbes, N.~Lygeros, M.~Mizony, H.~Nelson and P.~Zimmermann, \emph{Ten consecutive primes in arithmetic progression}, Math. Comp. \textbf{71} (2002), 1323--1328.
+
+\bibitem{HR}
+H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, London Mathematical Society Monographs, No.~4, Academic Press, London, 1974.
+
+\bibitem{Maynard}
+J.~Maynard, \emph{Small gaps between primes}, Ann. of Math. (2) \textbf{181} (2015), 383--413.
+
+\bibitem{BFT}
+W.~D. Banks, T.~Freiberg and C.~L. Turnage-Butterbaugh, \emph{Consecutive primes in tuples}, Acta Arith. \textbf{167} (2015), 261--266.
+
+\bibitem{Polymath}
+D.~H.~J. Polymath, \emph{Variants of the Selberg sieve, and bounded intervals containing many primes}, Res. Math. Sci. \textbf{1} (2014), Art.~12.
+
+\end{thebibliography}
+
+\end{document}
