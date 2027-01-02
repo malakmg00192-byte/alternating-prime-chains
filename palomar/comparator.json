@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "AltChain.length_le",
+    "AltChain.gap_sum_dvd_210",
+    "AltChain.longest_14_16",
+    "AltChain.longest_28_2",
+    "AltChain.longest_28_32"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

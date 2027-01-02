@@ -1,0 +1,14 @@
+name = "AltChain"
+version = "1.0.0"
+defaultTargets = ["AltChain", "Challenge", "Solution"]
+
+[[lean_lib]]
+name = "AltChain"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

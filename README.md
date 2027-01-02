@@ -40,6 +40,7 @@ The first chain of twelve:
 | `verify_chains.py` | Independent check: full chain, primality, and a factor of every odd number in between |
 | `hl_estimate.py` | Hardy-Littlewood estimate of expected counts and first occurrences |
 | `AltChain.lean` | Lean 4 proofs of the congruence bound |
+| [`palomar/`](palomar/) | Lean 4 project that also proves the three chains of twelve primes, prepared for the Palomar registry |
 | `chains.csv` | The 55 verified chains of 9 or more primes reported in the paper |
 | `search_log_L12_gap_sum_60.txt` | Log of the searches for 12-prime chains with gap sum 60 |
 | `Sultan_2026_Alternating_Prime_Chains.tex` | LaTeX source of the paper |
@@ -77,10 +78,11 @@ Heuristic estimate:
 python3 hl_estimate.py 14 16 12 1e14
 ```
 
-Formal proofs (Lean 4.28.0, no Mathlib needed):
+Formal proofs (Lean 4.37.1, no Mathlib needed):
 
 ```sh
 lean AltChain.lean
+cd palomar && lake build
 ```
 
 ## How to cite

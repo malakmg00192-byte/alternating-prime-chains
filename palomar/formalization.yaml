@@ -1,0 +1,163 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Consecutive primes with two alternating gaps: the greatest chain length is twelve for (14,16), (28,2) and (28,32)"
+  description: >-
+    An (a,b)-chain is a run of consecutive primes whose successive differences are a, b, a, b, ...,
+    with a and b different. We prove a congruence bound: if a prime q does not divide a+b, a chain
+    whose terms all exceed q has at most 2q-2 terms. It follows that a chain of thirteen or more
+    primes greater than 7 needs a gap sum divisible by 210. For the three pairs of gaps (14,16),
+    (28,2) and (28,32) we prove that the greatest length of a chain is exactly twelve: no chain is
+    longer, and explicit chains of twelve consecutive primes begin at 23580457015733,
+    454018012006561 and 56956518432275263. The primality of the thirty-six terms and the absence of
+    primes between them are proved from certificates checked by the Lean kernel. The formalization
+    does not claim that these chains are the smallest ones.
+  authors:
+    - "Murtadha A. Sultan"
+  license: "CC-BY-4.0"
+  responsible_maintainers:
+    - "Murtadha A. Sultan"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N05", "11A41", "11Y11"]
+
+sources:
+  - title: "Twelve consecutive primes with alternating gaps 14 and 16"
+    authors:
+      - "Murtadha A. Sultan"
+    id: "hexagon:2701.01179v1"
+    type: "paper"
+    location: "https://hexagonmath.org/2701.01179v1; version 1.6 at https://doi.org/10.5281/zenodo.25886473"
+    relationship: "formalizes"
+    note: >-
+      Lemma 1 (the congruence bound), the case L >= 13 of Corollary 2 for terms greater than 7, and
+      the existence and maximality of the three chains of twelve primes. The author of the paper is
+      the author of this formalization.
+    license: "CC-BY-4.0"
+    author_endorsement: "participated"
+  - title: "Modular obstruction and asymptotic density in consecutive prime chains with alternating differences"
+    authors:
+      - "E. Padrino"
+    id: "https://doi.org/10.5281/zenodo.24449542"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24449542"
+    relationship: "background"
+    note: >-
+      Investigated these chains, found chains of ten primes, and proved a modular
+      exclusion theorem for chains of nine primes by an argument of the same kind as the congruence
+      bound here. That theorem is not formalized.
+    author_endorsement: "not-contacted"
+  - title: "Ten consecutive primes in arithmetic progression"
+    authors:
+      - "H. Dubner"
+      - "T. Forbes"
+      - "N. Lygeros"
+      - "M. Mizony"
+      - "H. Nelson"
+      - "P. Zimmermann"
+    type: "paper"
+    location: "Mathematics of Computation 71 (2002), 1323-1328"
+    relationship: "background"
+    note: "The corresponding problem with a single repeated gap."
+    author_endorsement: "not-contacted"
+  - title: "Constellations of gaps in Eratosthenes sieve"
+    authors:
+      - "Fred B. Holt"
+    id: "arXiv:1503.00231"
+    type: "paper"
+    location: "https://arxiv.org/abs/1503.00231"
+    relationship: "background"
+    note: "Contains the residue argument for runs of one repeated gap."
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/alpalbayrak91-boop/erdos141-palomar"
+    relationship: "independent"
+    note: >-
+      Consecutive primes in arithmetic progression for lengths 3 to 10 (a finite range of Erdos
+      Problem 141), also with Pratt certificates. It treats one repeated gap; the present work treats
+      two alternating gaps and also proves the upper bound. No code is shared.
+  - id: "https://doi.org/10.5281/zenodo.25607987"
+    relationship: "supersedes"
+    note: >-
+      AltChain.lean in the Zenodo record of the paper: the congruence bound and the upper bound for
+      (14,16) only. Its proofs of these parts are reused here. The existence of the chains is new in
+      this version.
+
+status:
+  scope: >-
+    Formalized: the congruence bound for every prime q; the divisibility by 210 for thirteen or more
+    terms greater than 7; for (14,16), (28,2) and (28,32), one explicit chain of twelve consecutive
+    primes and the upper bound twelve for every chain, without a size hypothesis. Not formalized: the
+    claims of the paper that these chains are the first in stated ranges, which rest on exhaustive
+    computer searches; the chain of eleven primes; the list of admissible pairs of gaps; and the
+    heuristic estimates.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.6 (Anthropic)"]
+      framework: "Claude app with a Linux workspace"
+      tool_setup: >-
+        The AI system wrote the Lean source and the Python generator of the certificates, and ran
+        Lean 4.37.1 and lake comparator. The certificates were computed with SymPy and are checked by
+        Lean.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "cloud workspace with two processor cores"
+      prompting_notes: "Interactive conversation in Arabic."
+  spend_usd: "subscription-based"
+  notes: >-
+    The mathematical source was also produced with the assistance of Claude, as its methodology
+    statement says. The author chose the problem, directed the work and takes responsibility for it.
+
+fidelity:
+  divergences: >-
+    The paper states Lemma 1 for an odd prime q; the formal statement also allows q = 2. The formal
+    statement gives the sequence as a function on the natural numbers of which only the first L values
+    matter. Primality is defined in the source because only Lean's core library is used.
+
+review:
+  status: "unchecked"
+  reviewers: []
+  notes: >-
+    No independent human review of the Lean statements is documented. The statements were compared
+    with the paper by the AI system that wrote them. The proofs were accepted by lake comparator with
+    Lean's kernel, NanoDa and con-ron.
+
+alignment:
+  namespace: "AltChain"
+  statements:
+    - source: "Lemma 1"
+      lean: "AltChain.length_le"
+      module: "Solution"
+      status: "proved"
+      note: "q is any prime not dividing a+b and smaller than every term."
+    - source: "Corollary 2, case L >= 13"
+      lean: "AltChain.gap_sum_dvd_210"
+      module: "Solution"
+      status: "proved"
+      note: "For chains whose terms all exceed 7."
+    - source: "The chain beginning at 23580457015733"
+      lean: "AltChain.longest_14_16"
+      module: "Solution"
+      status: "proved"
+      note: "Existence and maximality. That the chain is the first one is not formalized."
+    - source: "The chain beginning at 454018012006561"
+      lean: "AltChain.longest_28_2"
+      module: "Solution"
+      status: "proved"
+      note: "Existence and maximality. Uniqueness below 10^15 is not formalized."
+    - source: "The chain beginning at 56956518432275263"
+      lean: "AltChain.longest_28_32"
+      module: "Solution"
+      status: "proved"
+      note: "Existence and maximality. That it is the smallest with gap sum 60 is not formalized."
+
+acknowledgements: "Lean 4 and its core library; lake comparator; SymPy for computing the certificates."

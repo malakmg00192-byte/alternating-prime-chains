@@ -8,6 +8,10 @@
   Check with:   lean AltChain.lean
 -/
 
+module
+
+public section
+
 namespace AltChain
 
 /-- `n` is prime: `n ≥ 2` and its only divisors are `1` and `n`. -/
