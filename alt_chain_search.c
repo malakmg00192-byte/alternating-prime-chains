@@ -20,7 +20,7 @@
  *  2. Candidates with some n + h_j divisible by one of the next 300 primes are
  *     rejected through lookup tables.
  *  3. Every n + h_j is tested with Miller-Rabin using the first 12 primes as
- *     bases (deterministic for n < 3.3e24, so for every 64-bit n).
+ *     bases (deterministic for n < 3.18e23, so for every 64-bit n).
  *  4. Every odd number strictly between consecutive members must be composite.
  * Valid for n above about 2000 (smaller n are covered by full_sieve_scan.c).
  */

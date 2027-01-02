@@ -18,7 +18,7 @@
  *  3. Survivors are checked against the primes from PSIEVE to about 2000 by
  *     table look-up, then with a base-2 Fermat test, and finally every
  *     n + h_j is tested with Miller-Rabin to the first 12 prime bases
- *     (deterministic below 3.3e24) and every odd number strictly between
+ *     (deterministic below 3.18e23) and every odd number strictly between
  *     consecutive members must be composite.
  */
 #include <stdio.h>

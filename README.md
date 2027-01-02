@@ -6,7 +6,7 @@
 Paper, code and data by Murtadha A. Sultan, independent researcher, Baghdad, Iraq
 ([ORCID 0009-0007-0350-4684](https://orcid.org/0009-0007-0350-4684)).
 
-Read the paper: [Sultan_2026_Alternating_Prime_Chains.pdf](Sultan_2026_Alternating_Prime_Chains.pdf) (version 1.5, 31 December 2026)
+Read the paper: [Sultan_2026_Alternating_Prime_Chains.pdf](Sultan_2026_Alternating_Prime_Chains.pdf) (version 1.6, 2 January 2027). Also on Hexagon: [hexagon:2701.01179v1](https://hexagonmath.org/2701.01179v1)
 
 An (a, b)-chain is a run of consecutive primes whose gaps alternate a, b, a, b, and so on, beginning with a.
 
@@ -14,10 +14,10 @@ An (a, b)-chain is a run of consecutive primes whose gaps alternate a, b, a, b, 
 
 | Result | First prime | Gaps |
 | --- | --- | --- |
-| First chain of 12 primes with gap sum 30 | 23,580,457,015,733 | 14, 16 |
+| First chain of 12 primes among all gap sums up to 90 | 23,580,457,015,733 | 14, 16 |
 | Only (28, 2)-chain of 12 primes below 10^15 | 454,018,012,006,561 | 28, 2 |
 | Smallest chain of 12 primes with gap sum 60 | 56,956,518,432,275,263 | 28, 32 |
-| First chain of 11 primes | 757,127,791,037 | 14, 16 |
+| First chain of 11 primes among all gap sums up to 180 | 757,127,791,037 | 14, 16 |
 
 - A chain of 13 or more primes requires a gap sum divisible by 210, so 12 is the greatest possible length for gaps 14 and 16.
 - A heuristic estimate places the first chain of 13 primes near 3 x 10^24.
@@ -85,7 +85,7 @@ lean AltChain.lean
 
 ## How to cite
 
-> Sultan, M. A. (2026). *Twelve Consecutive Primes with Alternating Gaps 14 and 16* (Version 1.5). Zenodo. https://doi.org/10.5281/zenodo.25814936
+> Sultan, M. A. (2027). *Twelve Consecutive Primes with Alternating Gaps 14 and 16* (Version 1.6). Zenodo. https://doi.org/10.5281/zenodo.25886473
 
 The DOI [10.5281/zenodo.25607987](https://doi.org/10.5281/zenodo.25607987) always leads to the latest version.
 

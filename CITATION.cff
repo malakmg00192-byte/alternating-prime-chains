@@ -6,9 +6,9 @@ authors:
   - family-names: Sultan
     given-names: "Murtadha A."
     orcid: "https://orcid.org/0009-0007-0350-4684"
-version: "1.5"
-date-released: 2026-12-31
-doi: 10.5281/zenodo.25814936
+version: "1.6"
+date-released: 2027-01-02
+doi: 10.5281/zenodo.25886473
 license: CC-BY-4.0
 repository-code: "https://github.com/malakmg00192-byte/alternating-prime-chains"
 keywords:
@@ -25,8 +25,8 @@ preferred-citation:
     - family-names: Sultan
       given-names: "Murtadha A."
       orcid: "https://orcid.org/0009-0007-0350-4684"
-  year: 2026
-  version: "1.5"
-  doi: 10.5281/zenodo.25814936
+  year: 2027
+  version: "1.6"
+  doi: 10.5281/zenodo.25886473
   publisher:
     name: Zenodo
